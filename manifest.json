@@ -1,0 +1,16 @@
+{
+  "name": "খরচের হিসাব",
+  "short_name": "খরচ",
+  "description": "দৈনিক আয়-ব্যয়ের হিসাব",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef6f3",
+  "theme_color": "#1a9c73",
+  "lang": "bn",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
