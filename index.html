@@ -105,11 +105,11 @@ body.dark #dk{background:#1a2b28;color:#fff}
 <div class="tabs" id="tabs" style="display:none"><button id="tab-home"><span>🏠</span>হোম</button><button id="tab-exp"><span>💸</span>খরচ</button><button id="tab-inc"><span>💰</span>আয়</button><button id="tab-chart"><span>📊</span>চার্ট</button><button id="tab-bud"><span>🎯</span>বাজেট</button><button id="tab-debt"><span>🤝</span>লেনদেন</button></div>
 
 <div id="sec-home">
-<div class="card"><div style="font-weight:600;margin-bottom:6px;">💸 খরচ</div><div id="h-exp"></div></div>
 <div class="card"><div style="font-weight:600;margin-bottom:6px;">💰 আয়</div><div id="h-inc"></div></div>
+<div class="card"><div style="font-weight:600;margin-bottom:6px;">💸 খরচ</div><div id="h-exp"></div></div>
 <div class="card"><div style="font-weight:600;margin-bottom:6px;">🎯 বাজেট</div><div id="h-bud"></div></div>
 <div class="card"><div style="font-weight:600;margin-bottom:6px;">🤝 লেনদেন</div><div id="h-debt"></div></div>
-<button id="h-more" class="w" style="padding:14px;font-size:18px;">➕ যোগ করুন</button>
+<button id="h-more" aria-label="যোগ করুন" style="position:fixed;right:16px;bottom:24px;width:58px;height:58px;border-radius:50%;font-size:32px;line-height:1;padding:0;background:linear-gradient(135deg,#1a9c73,#0f6e8c);box-shadow:0 6px 18px rgba(15,110,140,.45);z-index:60;">＋</button>
 </div>
 <div id="sec-exp">
 <div class="card">
@@ -211,7 +211,7 @@ function sv(k,l){localStorage.setItem(k,JSON.stringify(l));}
 function dl(d){var o=new Date(d);return toBn(o.getDate())+'/'+toBn(o.getMonth()+1)+'/'+toBn(o.getFullYear());}
 function sum(l){return l.reduce(function(s,e){return s+e.amount;},0);}
 var cur='e';
-function showTab(t){cur=t;$('sec-exp').style.display=t==='e'?'block':'none';$('sec-inc').style.display=t==='i'?'block':'none';$('sec-chart').style.display=t==='c'?'block':'none';$('tab-exp').className=t==='e'?'on':'';$('tab-inc').className=t==='i'?'on':'';$('tab-chart').className=t==='c'?'on':'';$('sec-bud').style.display=t==='b'?'block':'none';$('sec-debt').style.display=t==='d'?'block':'none';$('tab-bud').className=t==='b'?'on':'';$('tab-debt').className=t==='d'?'on':'';$('sec-home').style.display=t==='h'?'block':'none';$('tab-home').className=t==='h'?'on':'';var ot=(t==='c'||t==='b'||t==='d'||t==='h');$('fab').style.display=ot?'none':'block';window.scrollTo(0,0);if(ot)render();}
+function showTab(t){cur=t;$('sec-exp').style.display=t==='e'?'block':'none';$('sec-inc').style.display=t==='i'?'block':'none';$('sec-chart').style.display=t==='c'?'block':'none';$('tab-exp').className=t==='e'?'on':'';$('tab-inc').className=t==='i'?'on':'';$('tab-chart').className=t==='c'?'on':'';$('sec-bud').style.display=t==='b'?'block':'none';$('sec-debt').style.display=t==='d'?'block':'none';$('tab-bud').className=t==='b'?'on':'';$('tab-debt').className=t==='d'?'on':'';$('sec-home').style.display=t==='h'?'block':'none';$('h-more').style.display=t==='h'?'block':'none';$('tab-home').className=t==='h'?'on':'';var ot=(t==='c'||t==='b'||t==='d'||t==='h');$('fab').style.display=ot?'none':'block';window.scrollTo(0,0);if(ot)render();}
 $('tab-chart').onclick=function(){showTab('c');};
 $('tab-home').onclick=function(){showTab('h');};
 $('h-more').onclick=function(){$('tabs').style.display='flex';showTab('e');};
