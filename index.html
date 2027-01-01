@@ -108,7 +108,7 @@ body.dark #dk{background:#1a2b28;color:#fff}
 <div class="card">
 <div id="e-title" style="font-weight:500;margin-bottom:10px;">নতুন খরচ যোগ করুন</div>
 <div class="f" style="display:flex;gap:8px;"><div style="flex:1"><label for="e-date">তারিখ</label><input type="date" id="e-date" class="w"></div><div style="flex:1"><label for="e-time">সময়</label><input type="time" id="e-time" class="w"></div></div>
-<div class="f"><label for="e-cat">ক্যাটাগরি</label><select id="e-cat" class="w"><option>খাবার</option><option>যাতায়াত</option><option>বাজার</option><option>বিল</option><option>বাইকের খরচ</option><option>মলি</option><option>আনাস</option><option>সাকিব</option><option>অন্যান্য</option></select></div>
+<div class="f"><label for="e-cat">ক্যাটাগরি</label><select id="e-cat" class="w"><option>খাবার</option><option>যাতায়াত</option><option>বাজার</option><option>বিল</option><option>বাইকের খরচ</option><option>মলি</option><option>আনাস</option><option>সাকিব</option><option>সিগমা</option><option>লোন</option><option>ডাক্তার / ওষুধ</option><option>অন্যান্য</option></select></div>
 <div id="e-bike" style="display:none;">
 <div class="f"><label for="e-liters">তেল (লিটার) - ঐচ্ছিক</label><input type="number" step="0.01" id="e-liters" class="w"></div>
 <div class="f"><label for="e-odo">ওডোমিটার (কিমি) - ঐচ্ছিক</label><input type="number" id="e-odo" class="w"></div>
@@ -184,7 +184,7 @@ body.dark #dk{background:#1a2b28;color:#fff}
 
 <script>
 (function(){
-var cats=['খাবার','যাতায়াত','বাজার','বিল','বাইকের খরচ','মলি','আনাস','সাকিব','অন্যান্য'];
+var cats=['খাবার','যাতায়াত','বাজার','বিল','বাইকের খরচ','মলি','আনাস','সাকিব','সিগমা','লোন','ডাক্তার / ওষুধ','অন্যান্য'];
 var bn=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
 function toBn(n){return String(n).replace(/[0-9]/g,function(d){return bn[+d];});}
 function fmt(n){var r=Math.round(Math.abs(n)*100)/100;var p=r.toFixed(2).split('.');var s=p[1]==='00'?toBn(p[0]):toBn(p[0])+'.'+toBn(p[1]);return (n<0?'-':'')+s;}
@@ -238,7 +238,7 @@ return t;}
 function ask(title,desc,yes,cb){$('md-t').textContent=title;$('md-d').textContent=desc;$('md-yes').textContent=yes;$('md').className='show';$('md-yes').onclick=function(){$('md').className='';cb();};$('md-no').onclick=function(){$('md').className='';};}
 $('md').onclick=function(ev){if(ev.target===this)this.className='';};
 function toast(msg){var t=$('toast');t.textContent=msg;t.className='on';setTimeout(function(){t.className='';},1800);}
-var cols=['#e67e22','#3498db','#e84393','#27ae60','#8e44ad','#f1c40f','#16a085','#7f8c8d','#d35400'];
+var cols=['#e67e22','#3498db','#e84393','#27ae60','#8e44ad','#f1c40f','#16a085','#7f8c8d','#d35400','#2c3e50','#00bcd4','#8bc34a'];
 function drawPie(ct,te){
 var box=$('pie'),lg=$('pie-leg');
 if(!te){box.innerHTML='<p style="text-align:center;color:#888">এই মাসে কোনো খরচ নেই</p>';lg.innerHTML='';return;}
@@ -265,6 +265,12 @@ el.forEach(function(e){ct[e.category]=(ct[e.category]||0)+e.amount;});
 L.innerHTML='';
 var keys=Object.keys(b).sort(function(x,y){return x==='মোট'?-1:y==='মোট'?1:0;});
 if(!keys.length){L.innerHTML='<p style="text-align:center;color:#888">এখনো কোনো বাজেট দেওয়া হয়নি</p>';return;}
+var ck=keys.filter(function(k){return k!=='মোট';});
+var tb=ck.length?ck.reduce(function(s,k){return s+b[k];},0):b['মোট'];
+var tl=tb-te;
+var tc=document.createElement('div');tc.className='card';
+tc.innerHTML='<div style="font-weight:600;margin-bottom:8px">🧮 বাজেটের মোট হিসাব</div><div class="lg">মোট বাজেট<b>৳'+fmt(tb)+'</b></div><div class="lg">এই মাসে মোট খরচ<b>৳'+fmt(te)+'</b></div><div class="lg">'+(tl<0?'বাজেটের বেশি':'বাকি আছে')+'<b style="color:'+(tl<0?'#c0392b':'#1a9c73')+'">৳'+fmt(Math.abs(tl))+'</b></div>';
+L.appendChild(tc);
 keys.forEach(function(k){
 var lim=b[k],sp=k==='মোট'?te:(ct[k]||0),pct=lim?sp*100/lim:0,left=lim-sp;
 var col=pct>=100?'#c0392b':pct>=80?'#e67e22':'#1a9c73';
